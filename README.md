@@ -2,24 +2,26 @@
 
 # imagegen-codex
 
-**Генерация изображений в Claude Code через Codex CLI**
+**Image generation inside Claude Code, powered by the Codex CLI**
 
-Пишешь бриф обычным текстом — получаешь готовые PNG.
-Несколько картинок рисуются параллельно, каждая своим агентом.
+Describe what you want in plain language — get finished PNGs.
+Multiple images render in parallel, each by its own agent.
 
 [![Version](https://img.shields.io/badge/version-1.0.0-2f81f7?style=flat-square)](https://github.com/ssmatusevich/claude-imagegen-codex/releases)
 [![License](https://img.shields.io/badge/license-MIT-3fb950?style=flat-square)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757?style=flat-square)](https://docs.claude.com/en/docs/claude-code/plugins)
 [![Codex](https://img.shields.io/badge/requires-Codex%20CLI-6e7681?style=flat-square)](https://developers.openai.com/codex/cli)
 
+**English** · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md)
+
 </div>
 
 ---
 
-Плагин использует встроенный image-tool Codex (`gpt-image-2`). Он работает на подписке ChatGPT, поэтому **отдельный `OPENAI_API_KEY` не нужен**.
+The plugin uses the Codex built-in image tool (`gpt-image-2`). It runs on a ChatGPT subscription, so **no separate `OPENAI_API_KEY` is required**.
 
 ```text
-/imagegen минималистичный логотип, коралловая лиса на кремовом фоне 3 ./assets/
+/imagegen minimalist logo, coral fox on a cream background 3 ./assets/
 ```
 
 ```text
@@ -28,41 +30,41 @@
 ✓ ./assets/fox-logo-03.png
 ```
 
-## Возможности
+## Features
 
-- **Свободный бриф.** Никакого строгого синтаксиса — пишешь как думаешь, команда сама разбирает описание, количество, папку и имена файлов.
-- **Настоящий параллелизм.** Пять картинок — пять одновременных агентов, а не пять последовательных вызовов.
-- **Точечный ретрай.** Упала одна генерация из шести — перезапустится только она.
-- **Без API-ключа.** Достаточно активной подписки ChatGPT.
-- **Скиллы арт-дирекшена.** Два больших набора правил для веб- и мобильного дизайна: композиция, палитра, типографика, борьба с «AI-шным» видом.
+- **Free-form brief.** No rigid syntax — write it however you think, and the command works out the description, count, folder, and file names on its own.
+- **Real parallelism.** Five images means five concurrent agents, not five sequential calls.
+- **Targeted retries.** If one generation out of six fails, only that one runs again.
+- **No API key.** An active ChatGPT subscription is enough.
+- **Art-direction skills.** Two extensive rule sets for web and mobile design: composition, palette, typography, and avoiding the generic "AI look".
 
-## Требования
+## Requirements
 
-| Требование | Проверка |
+| Requirement | How to check |
 | --- | --- |
-| Claude Code с поддержкой плагинов | `claude --version` |
-| Codex CLI в `PATH` | `codex --version` |
-| Подписка ChatGPT с доступом к генерации изображений | — |
+| Claude Code with plugin support | `claude --version` |
+| Codex CLI on your `PATH` | `codex --version` |
+| ChatGPT subscription with image generation | — |
 
-## Установка
+## Installation
 
 ```text
 /plugin marketplace add ssmatusevich/claude-imagegen-codex
 /plugin install imagegen-codex@imagegen-codex-marketplace
 ```
 
-Перезапусти Claude Code, чтобы команда и агент подхватились.
+Restart Claude Code so the command and the agent are picked up.
 
 <details>
-<summary>Обновление и удаление</summary>
+<summary>Updating and uninstalling</summary>
 
-Обновить до свежей версии:
+Update to the latest version:
 
 ```text
 /plugin marketplace update imagegen-codex-marketplace
 ```
 
-Удалить:
+Uninstall:
 
 ```text
 /plugin uninstall imagegen-codex@imagegen-codex-marketplace
@@ -70,112 +72,112 @@
 
 </details>
 
-## Использование
+## Usage
 
 ```text
-/imagegen <что нарисовать> [сколько] [папка] [имена] [подпись]
+/imagegen <what to draw> [count] [folder] [names] [caption]
 ```
 
-Порядок аргументов свободный — всё передаётся обычным текстом.
+Argument order is free — everything is passed as ordinary text.
 
-**Одна картинка в текущую папку**
+**A single image in the current folder**
 
 ```text
-/imagegen пейзаж гор на закате, спокойный тёплый свет
+/imagegen mountain landscape at sunset, calm warm light
 ```
 
-**Три варианта одной идеи**
+**Three variations on one idea**
 
 ```text
-/imagegen героический портрет воина 3 ./images/ hero
+/imagegen heroic warrior portrait 3 ./images/ hero
 ```
 
-**Вертикальный формат с явным именем**
+**Portrait format with an explicit name**
 
 ```text
-/imagegen абстракция, синий и золотой, вертикаль 9:16 1 ~/Desktop/art/ composition-01
+/imagegen abstract composition, blue and gold, vertical 9:16 1 ~/Desktop/art/ composition-01
 ```
 
-**Значения по умолчанию**
+**Defaults**
 
-| Параметр | Если не указан |
+| Parameter | When omitted |
 | --- | --- |
-| Количество | 1 |
-| Папка | текущая рабочая директория |
-| Имена файлов | slug из описания + индекс — `mountains-01.png` |
-| Формат | PNG |
+| Count | 1 |
+| Folder | current working directory |
+| File names | slug from the description + index — `mountains-01.png` |
+| Format | PNG |
 
-## Как это работает
+## How it works
 
 ```mermaid
 flowchart LR
-    A["/imagegen<br/>бриф"] --> B{"Разбор:<br/>сцены, N, папка, имена"}
-    B --> C1["агент 1"]
-    B --> C2["агент 2"]
-    B --> C3["агент N"]
+    A["/imagegen<br/>brief"] --> B{"Parse:<br/>scenes, N, folder, names"}
+    B --> C1["agent 1"]
+    B --> C2["agent 2"]
+    B --> C3["agent N"]
     C1 --> D1["codex exec"]
     C2 --> D2["codex exec"]
     C3 --> D3["codex exec"]
-    D1 --> E["PNG + пути"]
+    D1 --> E["PNG + paths"]
     D2 --> E
     D3 --> E
 ```
 
-1. Команда `/imagegen` разбирает бриф и собирает по одному заданию на каждое изображение.
-2. Для каждого задания запускается отдельный субагент `imagegen-codex` — до 6–8 одновременно, остальные волнами.
-3. Каждый агент делает **ровно один** вызов `codex exec` с флагами `--sandbox workspace-write` и `-C <папка>`.
-4. Codex рисует встроенным image-tool и сохраняет PNG.
-5. Команда собирает пути и показывает результат.
+1. The `/imagegen` command parses the brief and builds one task per image.
+2. Each task goes to its own `imagegen-codex` subagent — up to 6–8 at a time, the rest in waves.
+3. Every agent makes **exactly one** `codex exec` call with `--sandbox workspace-write` and `-C <folder>`.
+4. Codex renders the image with its built-in image tool and saves a PNG.
+5. The command collects the paths and reports back.
 
-> Параллелит Claude, а не Codex. Один вызов Codex всегда отвечает ровно за одну картинку — так проще ретраить и не упираться во внутренние лимиты.
+> Claude does the parallelising, not Codex. A single Codex call is always responsible for exactly one image, which makes retries cheap and keeps you clear of internal limits.
 
-## Состав плагина
+## What's in the plugin
 
-| Компонент | Тип | Назначение |
+| Component | Type | Purpose |
 | --- | --- | --- |
-| [`/imagegen`](commands/imagegen.md) | команда | Разбирает бриф и раскидывает работу на параллельные генерации |
-| [`imagegen-codex`](agents/imagegen-codex.md) | субагент | Тонкий форвардер: один `codex exec` — одна картинка |
-| [`imagegen-frontend-web`](skills/imagegen-frontend-web/SKILL.md) | скилл | Арт-дирекшен лендингов и маркетинговых сайтов |
-| [`imagegen-frontend-mobile`](skills/imagegen-frontend-mobile/SKILL.md) | скилл | Арт-дирекшен экранов мобильных приложений |
+| [`/imagegen`](commands/imagegen.md) | command | Parses the brief and fans the work out into parallel generations |
+| [`imagegen-codex`](agents/imagegen-codex.md) | subagent | Thin forwarder: one `codex exec`, one image |
+| [`imagegen-frontend-web`](skills/imagegen-frontend-web/SKILL.md) | skill | Art direction for landing pages and marketing sites |
+| [`imagegen-frontend-mobile`](skills/imagegen-frontend-mobile/SKILL.md) | skill | Art direction for mobile app screens |
 
-## Безопасность
+## Security
 
-Codex запускается в песочнице с `--sandbox workspace-write`: запись разрешена только внутри целевой папки. Режим `danger-full-access` не используется.
+Codex runs sandboxed with `--sandbox workspace-write`: writes are confined to the target folder. The `danger-full-access` mode is never used.
 
-Плагин не собирает телеметрию, не делает сетевых запросов помимо самого Codex и не содержит секретов.
+The plugin collects no telemetry, makes no network requests beyond Codex itself, and contains no secrets.
 
-## Устранение неполадок
+## Troubleshooting
 
 <details>
 <summary><code>codex: command not found</code></summary>
 
-Codex CLI не установлен или недоступен в `PATH`. Проверь `codex --version` в том же терминале, откуда запускаешь Claude Code.
+The Codex CLI is not installed or is not on your `PATH`. Run `codex --version` in the same terminal you launch Claude Code from.
 
 </details>
 
 <details>
-<summary>Codex отказывается генерировать изображение</summary>
+<summary>Codex refuses to generate an image</summary>
 
-Встроенная генерация может быть недоступна на текущем тарифе или отключена в настройках. Агент возвращает текст ошибки Codex дословно — смотри его, там обычно указана причина.
+Built-in image generation may be unavailable on your current plan or disabled in settings. The agent returns the Codex error verbatim — read it, the reason is usually stated there.
 
-Запасной путь: задать `OPENAI_API_KEY` и пойти через прямой вызов Images API. Для этого нужна верификация организации на `platform.openai.com`.
-
-</details>
-
-<details>
-<summary>Файлы не появляются в нужной папке</summary>
-
-Проверь, что путь в брифе абсолютный либо существует относительно текущей рабочей директории. Агент создаёт папку через `mkdir -p`, но только если она однозначно указана в задании.
+Fallback: set `OPENAI_API_KEY` and go through the Images API directly. That route requires organisation verification at `platform.openai.com`.
 
 </details>
 
 <details>
-<summary>Генерация идёт долго</summary>
+<summary>Files don't show up in the expected folder</summary>
 
-Это нормально для больших партий. При длительных генерациях агенты уходят в фоновый режим, и Claude Code уведомит по готовности.
+Check that the path in your brief is absolute, or that it exists relative to the current working directory. The agent will `mkdir -p` a folder, but only when the task names it unambiguously.
 
 </details>
 
-## Лицензия
+<details>
+<summary>Generation takes a long time</summary>
+
+That's normal for large batches. Long generations move to the background, and Claude Code notifies you when they finish.
+
+</details>
+
+## License
 
 [MIT](LICENSE)
