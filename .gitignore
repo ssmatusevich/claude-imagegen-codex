@@ -1,7 +1,13 @@
 .DS_Store
+.in_use/
+node_modules/
+
+# Сгенерированные картинки не версионируем — кроме ассетов репозитория
 *.png
 *.jpg
 *.jpeg
 *.webp
-.in_use/
-node_modules/
+!.github/assets/**/*.png
+
+# Черновые варианты баннеров
+.github/assets/candidates/

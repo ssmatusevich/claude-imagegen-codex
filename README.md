@@ -1,6 +1,6 @@
 <div align="center">
 
-# imagegen-codex
+<img src="https://raw.githubusercontent.com/ssmatusevich/claude-imagegen-codex/HEAD/.github/assets/banner.png" alt="imagegen-codex — image generation for Claude Code">
 
 **Image generation inside Claude Code, powered by the Codex CLI**
 
