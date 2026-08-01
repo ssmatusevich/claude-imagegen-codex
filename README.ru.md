@@ -7,7 +7,7 @@
 Пишешь бриф обычным текстом — получаешь готовые PNG.
 Несколько картинок рисуются параллельно, каждая своим агентом.
 
-[![Version](https://img.shields.io/badge/version-1.0.0-2f81f7?style=flat-square)](https://github.com/ssmatusevich/claude-imagegen-codex/releases)
+[![Version](https://img.shields.io/badge/version-1.1.0-2f81f7?style=flat-square)](https://github.com/ssmatusevich/claude-imagegen-codex/releases)
 [![License](https://img.shields.io/badge/license-MIT-3fb950?style=flat-square)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757?style=flat-square)](https://docs.claude.com/en/docs/claude-code/plugins)
 [![Codex](https://img.shields.io/badge/requires-Codex%20CLI-6e7681?style=flat-square)](https://developers.openai.com/codex/cli)
@@ -53,6 +53,28 @@
 > Плагин не может сделать это за тебя: `codex exec` неинтерактивен, поэтому без готовой сессии он просто вернёт ошибку, а не предложит войти.
 
 ## Установка
+
+**1. Установи или обнови Codex CLI**
+
+```bash
+npm install -g @openai/codex
+```
+
+Команду безопасно запускать в любом состоянии — она поставит Codex, если его нет, и обновит, если стоит старая версия. Затем убедись, что он реально запускается:
+
+```bash
+codex --version
+```
+
+Должно напечатать `codex-cli <версия>` и завершиться без ошибки. Если падает с `spawn ... ENOENT` — установка не отсутствует, а битая, см. [Устранение неполадок](#устранение-неполадок).
+
+**2. Войди в аккаунт**
+
+```bash
+codex login
+```
+
+**3. Установи плагин**
 
 ```text
 /plugin marketplace add ssmatusevich/claude-imagegen-codex
@@ -158,6 +180,29 @@ Codex запускается в песочнице с `--sandbox workspace-write
 <summary><code>codex: command not found</code></summary>
 
 Codex CLI не установлен или недоступен в `PATH`. Проверь `codex --version` в том же терминале, откуда запускаешь Claude Code.
+
+</details>
+
+<details>
+<summary><code>spawn ... ENOENT</code> — битая установка Codex</summary>
+
+npm показывает пакет установленным, `which codex` возвращает путь, но любой вызов `codex` падает. Это не отсутствующая установка: нативный бинарник ядра не доехал при распаковке, поэтому JS-обёртка на месте, а исполняемого файла, который она запускает, нет.
+
+Обычно лечится переустановкой, заодно подтягивается свежая версия:
+
+```bash
+npm install -g @openai/codex
+```
+
+Если не помогло — с очисткой кэша:
+
+```bash
+npm uninstall -g @openai/codex
+npm cache clean --force
+npm install -g @openai/codex
+```
+
+Подробный разбор, включая случай с карантином macOS: [docs/codex-troubleshooting.md](docs/codex-troubleshooting.md).
 
 </details>
 

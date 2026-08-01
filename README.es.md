@@ -7,7 +7,7 @@
 Describe lo que quieres en lenguaje natural y obtén PNG terminados.
 Varias imágenes se renderizan en paralelo, cada una a cargo de su propio agente.
 
-[![Version](https://img.shields.io/badge/version-1.0.0-2f81f7?style=flat-square)](https://github.com/ssmatusevich/claude-imagegen-codex/releases)
+[![Version](https://img.shields.io/badge/version-1.1.0-2f81f7?style=flat-square)](https://github.com/ssmatusevich/claude-imagegen-codex/releases)
 [![License](https://img.shields.io/badge/license-MIT-3fb950?style=flat-square)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757?style=flat-square)](https://docs.claude.com/en/docs/claude-code/plugins)
 [![Codex](https://img.shields.io/badge/requires-Codex%20CLI-6e7681?style=flat-square)](https://developers.openai.com/codex/cli)
@@ -53,6 +53,28 @@ El plugin usa la herramienta de imágenes integrada de Codex (`gpt-image-2`). Fu
 > El plugin no puede hacerlo por ti: `codex exec` no es interactivo, así que sin una sesión existente simplemente devuelve un error en lugar de pedirte que inicies sesión.
 
 ## Instalación
+
+**1. Instala o actualiza el Codex CLI**
+
+```bash
+npm install -g @openai/codex
+```
+
+Puedes ejecutarlo sin riesgo en cualquier situación: instala Codex si falta y lo actualiza si está desactualizado. Después confirma que arranca de verdad:
+
+```bash
+codex --version
+```
+
+Esto debe imprimir `codex-cli <versión>` y terminar sin errores. Si falla con `spawn ... ENOENT`, la instalación está rota, no ausente: consulta [Solución de problemas](#solucion-de-problemas).
+
+**2. Inicia sesión**
+
+```bash
+codex login
+```
+
+**3. Instala el plugin**
 
 ```text
 /plugin marketplace add ssmatusevich/claude-imagegen-codex
@@ -158,6 +180,29 @@ El plugin no recopila telemetría, no hace peticiones de red más allá del prop
 <summary><code>codex: command not found</code></summary>
 
 El Codex CLI no está instalado o no está en tu `PATH`. Ejecuta `codex --version` en la misma terminal desde la que abres Claude Code.
+
+</details>
+
+<details>
+<summary><code>spawn ... ENOENT</code> — instalación de Codex rota</summary>
+
+npm da el paquete por instalado y `which codex` devuelve una ruta, pero aun así todas las llamadas a `codex` fallan. No se trata de una instalación ausente: el binario nativo del núcleo no sobrevivió al desempaquetado, así que el envoltorio JS está ahí, pero el ejecutable que lanza no.
+
+Reinstalar suele arreglarlo y, de paso, actualiza la versión:
+
+```bash
+npm install -g @openai/codex
+```
+
+Si eso no ayuda, limpia también la caché:
+
+```bash
+npm uninstall -g @openai/codex
+npm cache clean --force
+npm install -g @openai/codex
+```
+
+Diagnóstico completo, incluido el caso de la cuarentena de macOS: [docs/codex-troubleshooting.md](docs/codex-troubleshooting.md).
 
 </details>
 

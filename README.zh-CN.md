@@ -7,7 +7,7 @@
 用日常语言描述你想要的画面，直接拿到成品 PNG。
 多张图像并行渲染，每张都由独立的代理负责。
 
-[![Version](https://img.shields.io/badge/version-1.0.0-2f81f7?style=flat-square)](https://github.com/ssmatusevich/claude-imagegen-codex/releases)
+[![Version](https://img.shields.io/badge/version-1.1.0-2f81f7?style=flat-square)](https://github.com/ssmatusevich/claude-imagegen-codex/releases)
 [![License](https://img.shields.io/badge/license-MIT-3fb950?style=flat-square)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757?style=flat-square)](https://docs.claude.com/en/docs/claude-code/plugins)
 [![Codex](https://img.shields.io/badge/requires-Codex%20CLI-6e7681?style=flat-square)](https://developers.openai.com/codex/cli)
@@ -53,6 +53,28 @@
 > 插件没法替你完成这一步：`codex exec` 是非交互式的，没有现成的会话时，它只会直接返回报错，而不会提示你登录。
 
 ## 安装
+
+**1. 安装或更新 Codex CLI**
+
+```bash
+npm install -g @openai/codex
+```
+
+这条命令在任何状态下执行都是安全的 — 没装就装上，版本旧了就更新。然后确认它确实能跑起来：
+
+```bash
+codex --version
+```
+
+它应当输出 `codex-cli <版本号>` 并正常退出。如果报的是 `spawn ... ENOENT`，说明不是没装，而是装坏了 — 参见[疑难排查](#疑难排查)。
+
+**2. 登录**
+
+```bash
+codex login
+```
+
+**3. 安装插件**
 
 ```text
 /plugin marketplace add ssmatusevich/claude-imagegen-codex
@@ -158,6 +180,29 @@ Codex 在 `--sandbox workspace-write` 沙箱中运行：写入被限制在目标
 <summary><code>codex: command not found</code></summary>
 
 Codex CLI 没有安装，或者不在 `PATH` 里。请在启动 Claude Code 的同一个终端中执行 `codex --version`。
+
+</details>
+
+<details>
+<summary><code>spawn ... ENOENT</code> — Codex 安装损坏</summary>
+
+npm 显示包已经装好，`which codex` 也能返回路径，但每次调用 `codex` 都失败。这并不是漏装了：解包时原生核心二进制文件没能落地，于是 JS 包装器还在，它要启动的那个可执行文件却不在。
+
+重新装一遍通常就能解决，顺带还把版本更新了：
+
+```bash
+npm install -g @openai/codex
+```
+
+如果这样还不行，就连缓存一起清掉：
+
+```bash
+npm uninstall -g @openai/codex
+npm cache clean --force
+npm install -g @openai/codex
+```
+
+完整的诊断流程（含 macOS 隔离属性的情形）：[docs/codex-troubleshooting.md](docs/codex-troubleshooting.md)。
 
 </details>
 

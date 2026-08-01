@@ -7,7 +7,7 @@
 Describe what you want in plain language — get finished PNGs.
 Multiple images render in parallel, each by its own agent.
 
-[![Version](https://img.shields.io/badge/version-1.0.0-2f81f7?style=flat-square)](https://github.com/ssmatusevich/claude-imagegen-codex/releases)
+[![Version](https://img.shields.io/badge/version-1.1.0-2f81f7?style=flat-square)](https://github.com/ssmatusevich/claude-imagegen-codex/releases)
 [![License](https://img.shields.io/badge/license-MIT-3fb950?style=flat-square)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757?style=flat-square)](https://docs.claude.com/en/docs/claude-code/plugins)
 [![Codex](https://img.shields.io/badge/requires-Codex%20CLI-6e7681?style=flat-square)](https://developers.openai.com/codex/cli)
@@ -53,6 +53,28 @@ The plugin uses the Codex built-in image tool (`gpt-image-2`). It runs on a Chat
 > The plugin cannot do it for you: `codex exec` is non-interactive, so without an existing session it simply returns an error instead of prompting you to log in.
 
 ## Installation
+
+**1. Install or update the Codex CLI**
+
+```bash
+npm install -g @openai/codex
+```
+
+Safe to run in any state — it installs Codex if it's missing and updates it if it's outdated. Then confirm it actually runs:
+
+```bash
+codex --version
+```
+
+This must print `codex-cli <version>` and exit cleanly. If it fails with `spawn ... ENOENT`, the install is broken rather than absent — see [Troubleshooting](#troubleshooting).
+
+**2. Sign in**
+
+```bash
+codex login
+```
+
+**3. Install the plugin**
 
 ```text
 /plugin marketplace add ssmatusevich/claude-imagegen-codex
@@ -158,6 +180,29 @@ The plugin collects no telemetry, makes no network requests beyond Codex itself,
 <summary><code>codex: command not found</code></summary>
 
 The Codex CLI is not installed or is not on your `PATH`. Run `codex --version` in the same terminal you launch Claude Code from.
+
+</details>
+
+<details>
+<summary><code>spawn ... ENOENT</code> — broken Codex install</summary>
+
+npm lists the package as installed and `which codex` returns a path, yet every `codex` call fails. This is not a missing installation: the native core binary did not survive unpacking, so the JavaScript wrapper is present but the executable it launches is not.
+
+A reinstall usually fixes it and updates the version at the same time:
+
+```bash
+npm install -g @openai/codex
+```
+
+If that doesn't help, clear the cache as well:
+
+```bash
+npm uninstall -g @openai/codex
+npm cache clean --force
+npm install -g @openai/codex
+```
+
+Full diagnosis, including the macOS quarantine case: [docs/codex-troubleshooting.md](docs/codex-troubleshooting.md).
 
 </details>
 

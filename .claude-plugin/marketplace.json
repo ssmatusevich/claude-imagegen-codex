@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Плагин генерации изображений через Codex.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "imagegen-codex",
       "description": "Генерация изображений через Codex CLI (встроенный image-tool, gpt-image-2).",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "./"
     }
   ]

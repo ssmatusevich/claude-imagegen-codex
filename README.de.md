@@ -7,7 +7,7 @@
 Beschreibe in ganz normaler Sprache, was du willst — und bekomme fertige PNGs.
 Mehrere Bilder entstehen parallel, jedes durch einen eigenen Agenten.
 
-[![Version](https://img.shields.io/badge/version-1.0.0-2f81f7?style=flat-square)](https://github.com/ssmatusevich/claude-imagegen-codex/releases)
+[![Version](https://img.shields.io/badge/version-1.1.0-2f81f7?style=flat-square)](https://github.com/ssmatusevich/claude-imagegen-codex/releases)
 [![License](https://img.shields.io/badge/license-MIT-3fb950?style=flat-square)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757?style=flat-square)](https://docs.claude.com/en/docs/claude-code/plugins)
 [![Codex](https://img.shields.io/badge/requires-Codex%20CLI-6e7681?style=flat-square)](https://developers.openai.com/codex/cli)
@@ -53,6 +53,28 @@ Das Plugin nutzt das eingebaute Bild-Tool von Codex (`gpt-image-2`). Es läuft �
 > Das Plugin kann das nicht für dich übernehmen: `codex exec` läuft nicht interaktiv, ohne bestehende Sitzung gibt es also einfach einen Fehler zurück, statt dich zur Anmeldung aufzufordern.
 
 ## Installation
+
+**1. Codex CLI installieren oder aktualisieren**
+
+```bash
+npm install -g @openai/codex
+```
+
+Der Befehl lässt sich in jedem Zustand gefahrlos ausführen — er installiert Codex, falls es fehlt, und aktualisiert es, falls es veraltet ist. Prüfe danach, ob es tatsächlich läuft:
+
+```bash
+codex --version
+```
+
+Das muss `codex-cli <Version>` ausgeben und sauber beendet werden. Schlägt es mit `spawn ... ENOENT` fehl, ist die Installation nicht etwa nicht vorhanden, sondern defekt — siehe [Fehlerbehebung](#fehlerbehebung).
+
+**2. Anmelden**
+
+```bash
+codex login
+```
+
+**3. Plugin installieren**
 
 ```text
 /plugin marketplace add ssmatusevich/claude-imagegen-codex
@@ -158,6 +180,29 @@ Das Plugin sammelt keine Telemetriedaten, stellt außer über Codex selbst keine
 <summary><code>codex: command not found</code></summary>
 
 Die Codex CLI ist nicht installiert oder liegt nicht in deinem `PATH`. Führe `codex --version` in demselben Terminal aus, aus dem du auch Claude Code startest.
+
+</details>
+
+<details>
+<summary><code>spawn ... ENOENT</code> — defekte Codex-Installation</summary>
+
+npm führt das Paket als installiert, `which codex` liefert einen Pfad, und trotzdem schlägt jeder `codex`-Aufruf fehl. Das ist keine fehlende Installation: Die native Kern-Binärdatei hat das Entpacken nicht überstanden — der JavaScript-Wrapper ist also da, die ausführbare Datei, die er startet, aber nicht.
+
+Eine Neuinstallation behebt das meistens und bringt zugleich die Version auf den neuesten Stand:
+
+```bash
+npm install -g @openai/codex
+```
+
+Hilft das nicht, leere zusätzlich den Cache:
+
+```bash
+npm uninstall -g @openai/codex
+npm cache clean --force
+npm install -g @openai/codex
+```
+
+Vollständige Diagnose, inklusive des macOS-Quarantäne-Falls: [docs/codex-troubleshooting.md](docs/codex-troubleshooting.md).
 
 </details>
 
