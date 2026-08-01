@@ -1,0 +1,19 @@
+{
+  "name": "imagegen-codex-marketplace",
+  "owner": {
+    "name": "ssmatusevich",
+    "url": "https://github.com/ssmatusevich"
+  },
+  "metadata": {
+    "description": "Плагин генерации изображений через Codex.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "imagegen-codex",
+      "description": "Генерация изображений через Codex CLI (встроенный image-tool, gpt-image-2).",
+      "version": "1.0.0",
+      "source": "./"
+    }
+  ]
+}

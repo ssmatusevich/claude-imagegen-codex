@@ -1,0 +1,16 @@
+{
+  "name": "imagegen-codex",
+  "version": "1.0.0",
+  "description": "Генерация изображений через Codex CLI (встроенный image-tool, gpt-image-2). Параллельная генерация: N картинок = N агентов. Плюс скиллы арт-дирекшена для web и mobile.",
+  "author": {
+    "name": "ssmatusevich",
+    "url": "https://github.com/ssmatusevich"
+  },
+  "keywords": [
+    "image-generation",
+    "codex",
+    "gpt-image",
+    "design",
+    "frontend"
+  ]
+}
