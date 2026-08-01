@@ -45,6 +45,12 @@ The plugin uses the Codex built-in image tool (`gpt-image-2`). It runs on a Chat
 | Claude Code with plugin support | `claude --version` |
 | Codex CLI on your `PATH` | `codex --version` |
 | ChatGPT subscription with image generation | — |
+| **Signed in to Codex** | `codex login status` |
+
+> [!IMPORTANT]
+> Before the first run you must be signed in to Codex. Run `codex login` in a regular terminal — it opens a browser for the ChatGPT sign-in. This is a one-time step per machine.
+>
+> The plugin cannot do it for you: `codex exec` is non-interactive, so without an existing session it simply returns an error instead of prompting you to log in.
 
 ## Installation
 

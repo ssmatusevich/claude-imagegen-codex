@@ -45,6 +45,12 @@
 | 支持插件的 Claude Code | `claude --version` |
 | `PATH` 中可用的 Codex CLI | `codex --version` |
 | 开通图像生成的 ChatGPT 订阅 | — |
+| **已登录 Codex** | `codex login status` |
+
+> [!IMPORTANT]
+> 首次运行前必须先登录 Codex。在普通终端里执行 `codex login`，它会打开浏览器完成 ChatGPT 登录。每台机器只需做一次。
+>
+> 插件没法替你完成这一步：`codex exec` 是非交互式的，没有现成的会话时，它只会直接返回报错，而不会提示你登录。
 
 ## 安装
 
